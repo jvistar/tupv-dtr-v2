@@ -1,0 +1,452 @@
+<div id="print-area">
+    <table class="main-table" *ngIf="isMultiple">
+        <tr class="page-break" *ngFor="let key of logs | keys">
+            <td style="border: 1px solid #fff;">
+            <div class="dtr-wrapper" fxLayout="column">
+                <span class="civil">CIVIL SERVICE FORM NO. 48</span>
+                <div class="dtr-heading" fxLayout="column" fxLayoutAlign="center center">
+                    <span class="dtr-title" (click)="print()">DAILY TIME RECORD</span>
+                    <span class="dtr-emp-name">{{logs[key]['name']}}</span>
+                    <span class="dtr-label">(Name)</span>
+                </div>
+                <div class="extra-data-container" fxLayout="column" fxLayout="center start">
+                    <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                        <span class="dtr-extra-text">For the month of </span>
+                        <span fxFlex class="dtr-extra-data">{{coveredDate ? (coveredDate.fromDate | date:'MMMM d') : ''}} - {{coveredDate ? (coveredDate.toDate | date:'d, yyyy') : ''}}</span>
+                    </div>
+                    <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                        <span class="dtr-extra-text">Official hours for regular days</span>
+                        <span fxFlex class="dtr-extra-data">&nbsp;</span>
+                    </div>
+                    <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                        <span class="dtr-extra-text">Arrival and departure on regular days</span>
+                        <span fxFlex class="dtr-extra-data">&nbsp;</span>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <td class="dtr-table-heading" colspan="3">AM</td>
+                                
+                                <td class="dtr-table-heading" colspan="2">PM</td>
+                                
+                                <td class="dtr-table-heading" colspan="2">UNDERTIMES</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="dtr-table-subheadings-custom">Arrival</td>
+                                <td class="dtr-table-subheadings">Departure</td>
+                                <td class="dtr-table-subheadings">Arrival</td>
+                                <td class="dtr-table-subheadings">Departure</td>
+                                <td class="dtr-table-subheadings">Hours</td>
+                                <td class="dtr-table-subheadings">Minutes</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let log of logs[key]; let i = index">
+                                <td class="dtr-no">{{i+1}}</td>
+                                <td class="dtr-data">{{ log.timein_am ? (log.timein_am | date: "hh:mm") : '--' }}</td>
+                                <td class="dtr-data">{{ log.timeout_am ? (log.timeout_am | date: "hh:mm") : '--' }}</td>
+                                <td class="dtr-data">{{ log.timein_pm ? (log.timein_pm | date: "h:mm") : '--' }}</td>
+                                <td class="dtr-data">{{ log.timeout_pm ? (log.timeout_pm | date: "h:mm") : '--' }}</td>
+                                <td class="dtr-data">&nbsp;</td>
+                                <td class="dtr-data">&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-border" style="border-bottom: 1px solid #fff;">TOTAL</td>
+                                <td class="dtr-data" colspan="4" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="7" class="dtr-border" style="border-bottom: 1px solid #fff;
+                                                                        font-size: 9pt;
+                                                                        padding: 0 12px 0 12px;
+                                                                        height: 62px;
+                                                                        vertical-align: baseline;">
+                                    I hereby on my honor that the above is true and correct out of the hours of work performed record of which was made.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-data" colspan="3" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="7" class="dtr-border" style="border-bottom: 1px solid #fff;
+                                                                        font-size: 9pt;
+                                                                        padding: 0 12px 0 12px;
+                                                                        height: 42px;
+                                                                        vertical-align: baseline;">
+                                    Verified on to the prescribed office hours.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-data" colspan="3" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-data dtr-border" colspan="3" style="border-bottom: 1px solid #fff; text-align: center;">Immediate Supervisor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            </td>
+            <td style="border: 1px solid #fff;">
+                <div class="dtr-wrapper" fxLayout="column">
+                    <span class="civil">CIVIL SERVICE FORM NO. 48</span>
+                    <div class="dtr-heading" fxLayout="column" fxLayoutAlign="center center">
+                        <span class="dtr-title" (click)="print()">DAILY TIME RECORD</span>
+                        <span class="dtr-emp-name">{{logs[key]['name']}}</span>
+                        <span class="dtr-label">(Name)</span>
+                    </div>
+                    <div class="extra-data-container" fxLayout="column" fxLayout="center start">
+                        <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                            <span class="dtr-extra-text">For the month of </span>
+                            <span fxFlex class="dtr-extra-data">{{coveredDate ? (coveredDate.fromDate | date:'MMMM d') : ''}} - {{coveredDate ? (coveredDate.toDate | date:'d, yyyy') : ''}}</span>
+                        </div>
+                        <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                            <span class="dtr-extra-text">Official hours for regular days</span>
+                            <span fxFlex class="dtr-extra-data">&nbsp;</span>
+                        </div>
+                        <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                            <span class="dtr-extra-text">Arrival and departure on regular days</span>
+                            <span fxFlex class="dtr-extra-data">&nbsp;</span>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <td class="dtr-table-heading" colspan="3">AM</td>
+                                    
+                                    <td class="dtr-table-heading" colspan="2">PM</td>
+                                    
+                                    <td class="dtr-table-heading" colspan="2">UNDERTIMES</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="dtr-table-subheadings-custom">Arrival</td>
+                                    <td class="dtr-table-subheadings">Departure</td>
+                                    <td class="dtr-table-subheadings">Arrival</td>
+                                    <td class="dtr-table-subheadings">Departure</td>
+                                    <td class="dtr-table-subheadings">Hours</td>
+                                    <td class="dtr-table-subheadings">Minutes</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let log of logs[key]; let i = index">
+                                    <td class="dtr-no">{{i+1}}</td>
+                                    <td class="dtr-data">{{ log.timein_am ? (log.timein_am | date: "hh:mm") : '--' }}</td>
+                                    <td class="dtr-data">{{ log.timeout_am ? (log.timeout_am | date: "hh:mm") : '--' }}</td>
+                                    <td class="dtr-data">{{ log.timein_pm ? (log.timein_pm | date: "h:mm") : '--' }}</td>
+                                    <td class="dtr-data">{{ log.timeout_pm ? (log.timeout_pm | date: "h:mm") : '--' }}</td>
+                                    <td class="dtr-data">&nbsp;</td>
+                                    <td class="dtr-data">&nbsp;</td>
+                                </tr>
+                                <tr>
+                                    <td class="dtr-border" colspan="7"></td>
+                                </tr>
+                                <tr>
+                                    <td class="dtr-border" colspan="7"></td>
+                                </tr>
+                                <tr>
+                                    <td class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                    <td class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                    <td class="dtr-border" style="border-bottom: 1px solid #fff;">TOTAL</td>
+                                    <td class="dtr-data" colspan="4" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                                </tr>
+                                <tr>
+                                    <td class="dtr-border" colspan="7"></td>
+                                </tr>
+                                <tr>
+                                    <td class="dtr-border" colspan="7"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="7" class="dtr-border" style="border-bottom: 1px solid #fff;
+                                                                            font-size: 9pt;
+                                                                            padding: 0 12px 0 12px;
+                                                                            height: 62px;
+                                                                            vertical-align: baseline;">
+                                        I hereby on my honor that the above is true and correct out of the hours of work performed record of which was made.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                    <td class="dtr-data" colspan="3" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                                </tr>
+                                <tr>
+                                    <td class="dtr-border" colspan="7"></td>
+                                </tr>
+                                <tr>
+                                    <td class="dtr-border" colspan="7"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="7" class="dtr-border" style="border-bottom: 1px solid #fff;
+                                                                            font-size: 9pt;
+                                                                            padding: 0 12px 0 12px;
+                                                                            height: 42px;
+                                                                            vertical-align: baseline;">
+                                        Verified on to the prescribed office hours.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                    <td class="dtr-data" colspan="3" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                    <td class="dtr-data dtr-border" colspan="3" style="border-bottom: 1px solid #fff; text-align: center;">Immediate Supervisor</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <!-- individual dtr -->
+    <table class="main-table" *ngIf="isMultiple == false">
+        <tr>
+            <td style="border: 1px solid #fff;">
+            <div class="dtr-wrapper" fxLayout="column">
+                <span class="civil">CIVIL SERVICE FORM NO. 48</span>
+                <div class="dtr-heading" fxLayout="column" fxLayoutAlign="center center">
+                    <span class="dtr-title" (click)="print()">DAILY TIME RECORD</span>
+                    <span class="dtr-emp-name">{{ isMultiple === false ? (data.logs[0] ? data.logs[0].name : '') : ''}}</span>
+                    <span class="dtr-label">(Name)</span>
+                </div>
+                <div class="extra-data-container" fxLayout="column" fxLayout="center start">
+                    <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                        <span class="dtr-extra-text">For the month of </span>
+                        <span fxFlex class="dtr-extra-data">{{coveredDate ? (coveredDate.fromDate | date:'MMMM d') : ''}} - {{coveredDate ? (coveredDate.toDate | date:'d, yyyy') : ''}}</span>
+                    </div>
+                    <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                        <span class="dtr-extra-text">Official hours for regular days</span>
+                        <span fxFlex class="dtr-extra-data">&nbsp;</span>
+                    </div>
+                    <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                        <span class="dtr-extra-text">Arrival and departure on regular days</span>
+                        <span fxFlex class="dtr-extra-data">&nbsp;</span>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <td class="dtr-table-heading" colspan="3">AM</td>
+                                
+                                <td class="dtr-table-heading" colspan="2">PM</td>
+                                
+                                <td class="dtr-table-heading" colspan="2">UNDERTIMES</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="dtr-table-subheadings-custom">Arrival</td>
+                                <td class="dtr-table-subheadings">Departure</td>
+                                <td class="dtr-table-subheadings">Arrival</td>
+                                <td class="dtr-table-subheadings">Departure</td>
+                                <td class="dtr-table-subheadings">Hours</td>
+                                <td class="dtr-table-subheadings">Minutes</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let log of logs; let i = index">
+                                <td class="dtr-no">{{i+1}}</td>
+                                <td class="dtr-data">{{ log.timein_am ? (log.timein_am | date: "hh:mm") : '--' }}</td>
+                                <td class="dtr-data">{{ log.timeout_am ? (log.timeout_am | date: "hh:mm") : '--' }}</td>
+                                <td class="dtr-data">{{ log.timein_pm ? (log.timein_pm | date: "h:mm") : '--' }}</td>
+                                <td class="dtr-data">{{ log.timeout_pm ? (log.timeout_pm | date: "h:mm") : '--' }}</td>
+                                <td class="dtr-data">&nbsp;</td>
+                                <td class="dtr-data">&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-border" style="border-bottom: 1px solid #fff;">TOTAL</td>
+                                <td class="dtr-data" colspan="4" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="7" class="dtr-border" style="border-bottom: 1px solid #fff;
+                                                                        font-size: 9pt;
+                                                                        padding: 0 12px 0 12px;
+                                                                        height: 62px;
+                                                                        vertical-align: baseline;">
+                                    I hereby on my honor that the above is true and correct out of the hours of work performed record of which was made.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-data" colspan="3" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="7" class="dtr-border" style="border-bottom: 1px solid #fff;
+                                                                        font-size: 9pt;
+                                                                        padding: 0 12px 0 12px;
+                                                                        height: 42px;
+                                                                        vertical-align: baseline;">
+                                    Verified on to the prescribed office hours.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-data" colspan="3" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-data dtr-border" colspan="3" style="border-bottom: 1px solid #fff; text-align: center;">Immediate Supervisor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            </td>
+            <td style="border: 1px solid #fff;">
+            <div class="dtr-wrapper" fxLayout="column">
+                <span class="civil">CIVIL SERVICE FORM NO. 48</span>
+                <div class="dtr-heading" fxLayout="column" fxLayoutAlign="center center">
+                    <span class="dtr-title">DAILY TIME RECORD</span>
+                    <span class="dtr-emp-name">{{ isMultiple === false ? (data.logs[0] ? data.logs[0].name : '') : ''}}</span>
+                    <span class="dtr-label">(Name)</span>
+                </div>
+                <div class="extra-data-container" fxLayout="column" fxLayout="center start">
+                    <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                        <span class="dtr-extra-text">For the month of </span>
+                        <span fxFlex class="dtr-extra-data">{{coveredDate ? (coveredDate.fromDate | date:'MMMM d') : ''}} - {{coveredDate ? (coveredDate.toDate | date:'d, yyyy') : ''}}</span>
+                    </div>
+                    <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                        <span class="dtr-extra-text">Official hours for regular days</span>
+                        <span fxFlex class="dtr-extra-data">&nbsp;</span>
+                    </div>
+                    <div class="extra-data-container" fxLayout="row" fxLayoutGap="12px">
+                        <span class="dtr-extra-text">Arrival and departure on regular days</span>
+                        <span fxFlex class="dtr-extra-data">&nbsp;</span>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <td class="dtr-table-heading" colspan="3">AM</td>
+                                
+                                <td class="dtr-table-heading" colspan="2">PM</td>
+                                
+                                <td class="dtr-table-heading" colspan="2">UNDERTIMES</td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" class="dtr-table-subheadings-custom">Arrival</td>
+                                <td class="dtr-table-subheadings">Departure</td>
+                                <td class="dtr-table-subheadings">Arrival</td>
+                                <td class="dtr-table-subheadings">Departure</td>
+                                <td class="dtr-table-subheadings">Hours</td>
+                                <td class="dtr-table-subheadings">Minutes</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let log of logs; let i = index">
+                                <td class="dtr-no">{{i+1}}</td>
+                                <td class="dtr-data">{{ log.timein_am ? (log.timein_am | date: "hh:mm") : '--' }}</td>
+                                <td class="dtr-data">{{ log.timeout_am ? (log.timeout_am | date: "hh:mm") : '--' }}</td>
+                                <td class="dtr-data">{{ log.timein_pm ? (log.timein_pm | date: "h:mm") : '--' }}</td>
+                                <td class="dtr-data">{{ log.timeout_pm ? (log.timeout_pm | date: "h:mm") : '--' }}</td>
+                                <td class="dtr-data">&nbsp;</td>
+                                <td class="dtr-data">&nbsp;</td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-border" style="border-bottom: 1px solid #fff;">TOTAL</td>
+                                <td class="dtr-data" colspan="4" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="7" class="dtr-border" style="border-bottom: 1px solid #fff;
+                                                                        font-size: 9pt;
+                                                                        padding: 0 12px 0 12px;
+                                                                        height: 62px;
+                                                                        vertical-align: baseline;">
+                                    I hereby on my honor that the above is true and correct out of the hours of work performed record of which was made.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-data" colspan="3" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td class="dtr-border" colspan="7"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="7" class="dtr-border" style="border-bottom: 1px solid #fff;
+                                                                        font-size: 9pt;
+                                                                        padding: 0 12px 0 12px;
+                                                                        height: 42px;
+                                                                        vertical-align: baseline;">
+                                    Verified on to the prescribed office hours.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-data" colspan="3" style="border-bottom: 2px solid #000; border-right: 1px solid #fff;"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="dtr-border" style="border-bottom: 1px solid #fff;">&nbsp;</td>
+                                <td class="dtr-data dtr-border" colspan="3" style="border-bottom: 1px solid #fff; text-align: center;">Immediate Supervisor</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            </td>
+        </tr>
+    </table>
+</div>

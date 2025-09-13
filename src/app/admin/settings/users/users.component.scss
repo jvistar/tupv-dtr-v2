@@ -1,0 +1,55 @@
+:host {
+  flex: 1 1 0;
+  flex-direction: row;
+  height: 100%;
+  background-color: #fafafa;
+
+  .table-wrapper {
+    width: 100%;
+  }
+
+  .cdk-table {
+    width: 100%;
+  }
+
+  .cdk-column-select {
+    width: 32px;
+  }
+
+  .cdk-column-active {
+    width: 32px;
+    max-width: 32px;
+  }
+
+  .cdk-column-name {
+    width: 324px;
+  }
+
+  .cdk-column-times {
+    width: 102px;
+  }
+
+  .cdk-column-login {
+    width: 182px;
+  }
+
+  .cdk-column-visibility {
+    width: 32px;
+  }
+
+  .badge {
+    width: 16px;
+    height: 16px;
+    line-height: 16px;
+    color: white;
+    border-radius: 50%;
+  }
+
+  .active-badge {
+    background: #1d8f00;
+  }
+
+  .in-active-badge {
+    background: #aa0202;
+  }
+}

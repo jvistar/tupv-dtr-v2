@@ -1,0 +1,17 @@
+<div mat-dialog-title>Upload Photo</div>
+<mat-dialog-content fxLayout="row">
+  <div *ngIf="loading" style="font-size: 24px; color: #838383;">Loading...</div>
+  <image-cropper
+    [imageChangedEvent]="data"
+    resizeToHeight="200"
+    resizeToWidth="200"
+    (imageCropped)="imageCropped($event)"
+    (cropperReady)="cropperReady()"
+    (loadImageFailed)="loadImageFailed()">
+  </image-cropper>
+  <img *ngIf="!loading" [src]="croppedImage" />
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button color="primary" mat-raised-button (click)="selectPhoto()">SELECT</button>
+  <button color="accent" mat-button mat-dialog-close>CANCEL</button>
+</mat-dialog-actions>

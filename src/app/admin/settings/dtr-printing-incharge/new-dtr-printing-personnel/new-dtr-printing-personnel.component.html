@@ -1,0 +1,62 @@
+<div mat-dialog-title>
+    New DTR Printing Personnel
+</div>
+<mat-dialog-content fxLayout="column" fxLayoutGap="10px" [formGroup]="frmPrintingPersonnel">
+    <mat-form-field class="example-chip-list" appearance="fill">
+        <mat-label>Personnel</mat-label>
+        <mat-chip-list #chipList>
+          <mat-chip
+          *ngFor="let person of personnel"
+            (removed)="removePersonnel(person)">
+            {{person.name}}
+            <button matChipRemove>
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </mat-chip>
+          <input
+            placeholder="Add Personnel..."
+            #empInput
+            formControlName="personnel"
+            [matAutocomplete]="auto"
+            [matChipInputFor]="chipList"
+            [matChipInputSeparatorKeyCodes]="separatorKeysCodes">
+        </mat-chip-list>
+        <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selectedEmployee($event)">
+          <mat-option *ngFor="let employee of filteredEmployees | async" [value]="employee">
+            {{employee.lname.concat(', ', employee.fname, ' ', (employee.mname ? (employee.mname.charAt(0).concat('.')) : ''))}}
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+
+
+      <mat-form-field class="example-chip-list" appearance="fill">
+        <mat-label>Department</mat-label>
+        <mat-chip-list #depList>
+          <mat-chip
+          *ngFor="let dep of deps"
+            (removed)="removeDep(dep)">
+            {{dep.dep_name}}
+            <button matChipRemove>
+              <mat-icon>cancel</mat-icon>
+            </button>
+          </mat-chip>
+          <input
+            placeholder="Add Department..."
+            #depInput
+            formControlName="department"
+            [matAutocomplete]="autoDep"
+            [matChipInputFor]="depList"
+            [matChipInputSeparatorKeyCodes]="separatorKeysCodes">
+        </mat-chip-list>
+        <mat-autocomplete #autoDep="matAutocomplete" (optionSelected)="selectedDepartment($event)">
+          <mat-option *ngFor="let department of filteredDepartments | async" [value]="department">
+            {{department.dep_name}}
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-raised-button color="primary" (click)="savePrintingPersonnel(1)">Save & New</button>
+    <button mat-button color="accent" (click)="savePrintingPersonnel(0)">Save & Exit</button>
+    <button mat-button color="warn" mat-dialog-close>Cancel</button>
+</mat-dialog-actions>

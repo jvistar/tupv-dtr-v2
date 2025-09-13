@@ -1,0 +1,26 @@
+<div mat-dialog-title>
+  Edit Rank
+</div>
+<mat-dialog-content>
+<div fxLayout="column" fxLayoutGap="12px" [formGroup]="frmPosition">
+    <div fxLayout="row" fxLayoutGap="12px">
+        <mat-form-field fxFlex appearance="legacy">
+            <mat-label>Title</mat-label>
+            <input matInput autocomplete="off" formControlName="title" required>
+            <mat-error *ngIf="ctrl.title.hasError">This field is required</mat-error>
+        </mat-form-field>
+    </div>
+    <div style="height: 56px;">
+      <mat-radio-group fxLayoutGap="12px" formControlName="assoc" required>
+        <mat-radio-button value="FACULTY">Faculty</mat-radio-button>
+        <mat-radio-button value="STAFF">Staff</mat-radio-button>
+      </mat-radio-group>
+    </div>
+</div>
+</mat-dialog-content>
+<div mat-dialog-actions fxLayout="row"
+    fxLayoutGap="10px" fxLayoutAlign="end center">
+    <button mat-raised-button (click)="updatePosition()"
+    class="button-primary-color">Update</button>
+    <button mat-button color="warn" mat-dialog-close>Cancel</button>
+</div>

@@ -1,0 +1,116 @@
+<div fxFlex fxLayout="column" class="component-wrapper" fxLayoutGap="10px">
+  <div fxLayout="row" fxLayoutAlign="start center" class="component-header">
+      <span fxFlex class="header-text-color component-title">Employees</span>
+      <div fxFlex="40">
+        <mat-form-field fxFlex appearance="outline">
+          <input matInput autocomplete="off" (keyup)="applyFilter($event)">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
+      <div fxFlex fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="5px">
+          <button mat-icon-button (click)="addNewEmployee()">
+              <mat-icon matTooltip="Add New Employee">add</mat-icon>
+          </button>
+          <button mat-icon-button (click)="editEmployee()"
+              [disabled]="selection.selected.length > 1 || selection.selected.length <= 0">
+              <mat-icon matTooltip="Edit Employee">edit</mat-icon>
+          </button>
+          <button mat-icon-button (click)="deleteEmployee()"
+              [disabled]="selection.selected.length <= 0">
+              <mat-icon matTooltip="Delete Employee">delete</mat-icon>
+          </button>
+      </div>
+  </div>
+  <div fxFlex style="overflow-y: auto; background-color: #fff; position: relative;" class="mat-elevation-z4" >
+    <div fxFlex class="spinner" fxLayout="row" fxLayoutAlign="center center"
+        *ngIf="spinnerSvc.visibility | async">
+        <mat-spinner [diameter]="75"></mat-spinner>
+    </div>
+    <div class="table-wrapper">
+        <table mat-table [dataSource]="employees">
+            <ng-container matColumnDef="select">
+                <th mat-header-cell *matHeaderCellDef>
+                  <mat-checkbox (change)="$event ? masterToggle() : null"
+                                [checked]="selection.hasValue() && isAllSelected()"
+                                [indeterminate]="selection.hasValue() && !isAllSelected()"
+                                [aria-label]="checkboxLabel()">
+                  </mat-checkbox>
+                </th>
+                <td mat-cell *matCellDef="let row">
+                  <mat-checkbox (click)="$event.stopPropagation()"
+                                (change)="$event ? selection.toggle(row) : null"
+                                [checked]="selection.isSelected(row)"
+                                [aria-label]="checkboxLabel(row)">
+                  </mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="photo">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let emp" >
+                <div fxLayout="row" fxLayoutAlign="center center" class="picture-container">
+                  <img class="small-pp" [src]="(emp.pic != null ? (photoBaseUrl + emp.pic) : (photoBaseUrl + 'default.jpg'))">
+                  <div class="magnifying-glass"></div>
+                </div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>ID</th>
+              <td mat-cell *matCellDef="let emp">{{emp.idnum}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Name</th>
+              <td mat-cell *matCellDef="let emp">{{emp.name}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>Status</th>
+              <td mat-cell *matCellDef="let emp">
+                <span class="emp-badge"
+                      [ngClass]="{'permanent': emp.estatus == 'PERMANENT',
+                                  'temporary': emp.estatus == 'TEMPORARY',
+                                  'part-time': emp.estatus == 'PART-TIME',
+                                  'casual': emp.estatus == 'CASUAL',
+                                  'job-order': emp.estatus == 'JOB ORDER',
+                                  'contractual': emp.estatus == 'CONTRACTUAL'}">{{emp.estatus}}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="type">
+              <th mat-header-cell *matHeaderCellDef>Position</th>
+              <td mat-cell *matCellDef="let emp">
+                <span class="emp-badge"
+                      [ngClass]="{'staff': emp.emptype == 'STAFF',
+                                  'faculty': emp.emptype == 'FACULTY'}">{{emp.emptype}}</span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="department">
+              <th mat-header-cell *matHeaderCellDef>Department</th>
+              <td mat-cell *matCellDef="let emp">
+                <span style="font-size: 8pt; color: #a2001b; width: 92px;" [matTooltip]="emp.dep_name ? emp.dep_name : ''">
+                  {{emp.department}}
+                </span>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="contact">
+              <th mat-header-cell *matHeaderCellDef>Contact #</th>
+              <td mat-cell *matCellDef="let emp">{{emp.contactno}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="active">
+              <th mat-header-cell *matHeaderCellDef>Active?</th>
+              <td mat-cell *matCellDef=""></td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true">
+            </tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="selection.toggle(row)">
+            </tr>
+          </table>
+    </div>
+  </div>
+</div>

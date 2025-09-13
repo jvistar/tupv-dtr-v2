@@ -1,0 +1,24 @@
+<div fxLayout="column" fxLayoutGap="12px" style="margin-bottom: 12px;">
+    <div mat-dialog-title>
+        Edit Department
+    </div>
+    <div mat-dialog-content fxLayout="column" fxLayoutGap="12px" [formGroup]="frmEditDepartment">
+        <div fxLayout="row" fxLayoutGap="12px">
+            <mat-form-field fxFlex="75" appearance="legacy">
+                <mat-label>Department Name</mat-label>
+                <input matInput autocomplete="off" class="all-caps" formControlName="dep_name" requried>
+                <mat-error *ngIf="ctrl.dep_name.hasError">This field is required</mat-error>
+            </mat-form-field>
+            <mat-form-field fxFlex="25" appearance="legacy">
+                <mat-label>Code</mat-label>
+                <input matInput autocomplete="off" formControlName="dep_code">
+                <mat-hint>[ e.g. ADAA, COET, COE ]</mat-hint>
+            </mat-form-field>
+        </div>
+    </div>
+    <div mat-dialog-actions fxLayout="row"
+         fxLayoutGap="10px" fxLayoutAlign="end center">
+        <button mat-raised-button class="button-primary-color" (click)="updateDepartment()">Update</button>
+        <button mat-button color="warn" mat-dialog-close>Cancel</button>
+    </div>
+</div>

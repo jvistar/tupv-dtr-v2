@@ -1,0 +1,7 @@
+{
+    "/api": {
+      "target": "http://dtr.tupvisayas.edu.ph",
+      "secure": false,
+      "pathRewrite": {"^/api" : ""}
+    }
+  }

@@ -1,0 +1,52 @@
+<div fxLayout="column" fxLayoutGap="12px" style="margin-bottom: 12px;">
+    <div mat-dialog-title>
+        New Department
+    </div>
+    <div mat-dialog-content fxLayout="column" fxLayoutGap="12px" [formGroup]="frmNewDepartment">
+        <div fxLayout="row" fxLayoutGap="12px">
+            <mat-form-field fxFlex="75" appearance="legacy">
+                <mat-label>Department Name</mat-label>
+                <input matInput autocomplete="off" formControlName="dep_name" requried>
+                <mat-error *ngIf="ctrl.dep_name.hasError">This field is required</mat-error>
+            </mat-form-field>
+            <mat-form-field fxFlex="25" appearance="legacy">
+                <mat-label>Code</mat-label>
+                <input matInput autocomplete="off" formControlName="dep_code">
+                <mat-hint>[ e.g. ADAA, COET, COE ]</mat-hint>
+            </mat-form-field>
+        </div>
+        <div fxLayout="row" fxLayoutGap="12px">
+            <mat-form-field fxFlex appearance="legacy">
+                <input matInput
+                    placeholder="Department Head"
+                    [matAutocomplete]="auto"
+                    formControlName="dep_head">
+                <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayEmployee" position="below">
+                    <mat-option *ngFor="let employee of filteredEmployees | async" [value]="employee">
+                    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="8px">
+                        <img class="example-option-img" aria-hidden  height="32" src="{{assets}}images/profile-pics/{{employee.has_photo == 1 ? employee.idnum+'.jpg' : '../default.jpg'}}">
+                        <span>{{employee.empname}}</span>
+                    </div>
+                    </mat-option>
+                </mat-autocomplete>
+            </mat-form-field>
+            <mat-form-field fxFlex appearance="legacy">
+                <input matInput
+                    placeholder="Parent Management"
+                    [matAutocomplete]="auto2"
+                    formControlName="top">
+                <mat-autocomplete class="mgmt" #auto2="matAutocomplete" [displayWith]="displayParentMgmt" position="below">
+                    <mat-option *ngFor="let mgmt of filteredParentMgmt | async" [value]="mgmt">
+                        <span>{{mgmt.dep_name}}</span>
+                    </mat-option>
+                </mat-autocomplete>
+            </mat-form-field>
+        </div>
+    </div>
+    <div mat-dialog-actions fxLayout="row"
+         fxLayoutGap="10px" fxLayoutAlign="end center">
+        <button mat-raised-button class="button-primary-color" (click)="saveNewDepartment(1)">Save & New</button>
+        <button mat-button color="accent" (click)="saveNewDepartment(0)">Save & Exit</button>
+        <button mat-button color="warn" mat-dialog-close>Cancel</button>
+    </div>
+</div>

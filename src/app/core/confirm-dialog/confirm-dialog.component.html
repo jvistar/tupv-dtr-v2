@@ -1,0 +1,8 @@
+<div matDialogTitle>{{title}}</div>
+<mat-dialog-content fxLayout="column" class="message-container">
+    {{message}}
+</mat-dialog-content>
+<mat-dialog-actions fxLayoutAlign="end center">
+    <button mat-flat-button (click)="nButtonClicked(false)">{{nButton}}</button>
+    <button mat-raised-button color="primary" (click)="aButtonClicked(true)">{{aButton}}</button>
+</mat-dialog-actions>

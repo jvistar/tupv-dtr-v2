@@ -1,0 +1,29 @@
+:host {
+  flex: 1 1 0;
+  flex-direction: column;
+  height: 100%;
+  background-color: #fafafa;
+
+  .table-wrapper {
+    width: 100%;
+  }
+
+  .cdk-table {
+    width: 100%;
+  }
+
+  .cdk-column-select {
+    width: 32px;
+  }
+
+  .cdk-column-inchage {
+    width: 302px;
+  }
+
+  .dep-code {
+    font-size: 8pt;
+    color: #c3c3c3;
+    width: 92px;
+    min-width: 72px;
+  }
+}

@@ -1,0 +1,14 @@
+:host {
+  image-cropper {
+    max-width: 464px !important;
+  }
+
+  image-cropper > div {
+    width: 624px !important;
+  }
+
+  img {
+    width: 200px;
+    height: 200px;
+  }
+}

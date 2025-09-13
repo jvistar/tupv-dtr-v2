@@ -1,0 +1,74 @@
+<div fxLayout="row">
+    <div fxFlex fxLayout="column">
+      <div class="header-area" fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="10px">
+        <div style="width: 16px;"></div>
+        <img class="logo" src="assets/images/logo.png" alt="">
+        <span class="title"></span>
+      </div>
+      <div fxLayout="row" class="table-header" [class.shadow]="isScrolled">
+        <div fxFlex></div>
+        <div fxFlex fxLayout="column" class="table-header-right">
+            <div fxLayout="row">
+                <div fxFlex align="center">AM</div>
+                <div fxFlex align="center">PM</div>
+            </div>
+            <div fxLayout="row">
+                <div fxFlex fxLayout="row">
+                    <div fxFlex align="center">TIME-IN</div>
+                    <div fxFlex align="center">TIME-OUT</div>
+                </div>
+                <div fxFlex fxLayout="row">
+                    <div fxFlex align="center">TIME-IN</div>
+                    <div fxFlex align="center">TIME-OUT</div>
+                </div>
+            </div>
+        </div>
+      <div style="min-width: 16px;"></div>
+    </div>
+      <div fxFlex fxLayout="column" class="list" style="overflow-y: auto;" [@fadeInAnimation]="data.length" (scroll)="onScroll()" #list>
+          <div fxLayout="column" *ngFor="let item of data; trackBy: trackByFn">
+              <div fxLayout="row" class="item" fxLayoutAlign="start center">
+                  <div fxFlex fxLayout="row" fxLayoutGap="10px">
+                      <span></span>
+                      <!-- <img class="small-pp" src="assets/images/{{(item.has_photo == 1 ? 'profile-pics/' + item.idno : 'default')}}.jpg" /> -->
+                      <img class="small-pp" [src]="(item.pic != null ? (photoBaseUrl + item.pic) : (photoBaseUrl + 'default.jpg'))">
+                      <div fxLayout="column" fxLayoutAlign="center start">
+                          <div class="list-employee-name">
+                              {{item.lname + ', ' + item.fname + (item.mname ? (' ' + item.mname.charAt(0)) + '.' : '')}}
+                          </div>
+                          <div class="list-employee-type">
+                              {{item.emptype}}
+                          </div>
+                      </div>
+                  </div>
+                  <div fxFlex fxLayout="row" class="time-placeholder">
+                      <div fxFlex fxLayout="row" fxLayoutAlign="center center">
+                          <span fxFlex align="center">{{ item.timein_am ? (item.timein_am | date: "hh:mm") : '--' }}</span>
+                          <span fxFlex align="center">{{ item.timeout_am ? (item.timeout_am | date: "hh:mm") : '--' }}</span>
+                      </div>
+                      <div fxFlex fxLayout="row" fxLayoutAlign="center center">
+                          <span fxFlex align="center">{{ item.timein_pm ? (item.timein_pm | date: "h:mm") : '--' }}</span>
+                          <span fxFlex align="center">{{ item.timeout_pm ? (item.timeout_pm | date: "h:mm") : '--' }}</span>
+                      </div>
+                  </div>
+              </div>
+              <mat-divider></mat-divider>
+          </div>
+      </div>
+    </div>
+    <div fxFlex="25" class="right-pane" fxLayout="column">
+        <div style="height: 42px;"></div>
+        <div class="time-area">{{time | date: 'mediumTime' }}</div>
+        <div class="day-area">{{ today | date: 'EEEE' }}</div>
+        <div class="date-area">{{ today | date: "longDate" }}</div>
+        <div style="height: 32px;"></div>
+        <div class="img-section" align="center">
+            <div class="img-placeholder" fxLayout="column">
+                <img class="employee-pp" [src]="(record && (record.pic != null) ? (photoBaseUrl + record.pic) : (photoBaseUrl + 'default.jpg'))" alt="">
+                <div class="employee-name-placeholder" fxFlex fxLayout="column">
+                    <span class="employee-name" fxFlex fxLayoutAlign="center center">{{record ? (record.lname + ',') : ''}} {{record ? record.fname : ''}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

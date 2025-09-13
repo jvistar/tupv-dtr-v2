@@ -1,0 +1,88 @@
+:host {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+
+    .pp {
+        width: 40px; 
+        height: 40px;
+        border-radius: 50%;
+    }
+
+    .user-name {
+        margin-right: 8px;
+        color: #FFF;
+        text-transform: uppercase;
+    }
+
+    .title {
+        color: #ffffff;
+    }
+    
+    .logo {
+        width: 48px;
+        max-width: 48px;
+        margin-right: 15px;
+    
+        -webkit-filter: drop-shadow(0px 0px 3px #fff);
+        filter: drop-shadow(0px 0px 3px #fff);
+    }
+
+    .wrapper {
+        height: 100%;
+    }
+
+    .sidenav {
+        width: 250px;
+        padding-top: 32px;
+    }
+
+    .nav-button {
+        font-size: 15px;
+    }
+
+    .icon {
+        margin-right: 18px;
+    }
+
+    .display {
+        display: none;
+    }
+
+    .mat-expansion-panel {
+        box-shadow: none;
+    }
+
+    .mat-expansion-panel-header {
+        padding: 0 16px;
+    }
+
+    .mat-expansion-panel > .mat-expanded {
+        height: 48px;
+    }
+
+    ::ng-deep .mat-expansion-panel-body {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .sub-item {
+        padding: 0 72px;
+        font-size: 12px;
+    }
+
+    .mat-icon {
+        color: #463f40;
+    }
+
+    a.mat-button {
+        transition-duration: 0.3s;
+    }
+
+    .active-link {
+        border-left: 5px solid #a2001b;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}

@@ -1,0 +1,13 @@
+<div mat-dialog-title>Logout DTR</div>
+<mat-dialog-content fxLayout="column" [formGroup]="form">
+  <p>Enter administrator's password to confirm logout.</p>
+  <mat-form-field appearance="outline">
+    <mat-label>Administrator's Password</mat-label>
+    <input matInput placeholder="Password" type="password" formControlName="password" (keydown)="logout($event)">
+    <mat-icon matSuffix fontSet="material-icons-two-tone">password</mat-icon>
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>CANCEL</button>
+  <button mat-raised-button color="primary" (click)="logout($event)">SUBMIT</button>
+</mat-dialog-actions>

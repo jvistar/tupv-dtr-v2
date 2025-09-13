@@ -1,0 +1,63 @@
+:host {
+    flex: 1 1 0;
+    flex-direction: column;
+    width: 100%;
+
+    .header-container {
+        margin-bottom: 6px;
+    }
+
+    .header, .title {
+        font-size: 12pt;
+        font-weight: 500;
+    }
+
+    .address {
+        font-size: 10pt;
+    }
+
+    .sub-header {
+        font-size: 11pt;
+        font-weight: 500;
+    }
+
+    .dtr-table {
+        width: 100%;
+    }
+
+    .dtr-table, td {
+        border: 1px solid #000;
+        border-collapse: collapse;
+    }
+
+    .dtr-row1-head {
+        height: 32px;
+    }
+
+    .dtr-row2-head {
+        height: 32px;
+    }
+
+    .dtr-more {
+        width: 32px;
+    }
+
+    .dtr-name {
+        width: 280px;
+        text-align: center;
+    }
+
+    .dtr-log {
+        width: 100px;
+        text-align: center;
+    }
+
+    .column-title, .no, .dtr-log {
+        text-align: center;
+    }
+
+    .date-title, .date-data {
+        font-size: 12pt;
+        font-weight: 500;
+    }
+}

@@ -1,0 +1,13 @@
+:host {
+  .pp-placeholder {
+    background-repeat: no-repeat;
+    min-width: 200px;
+    min-height: 200px;
+    width: 200px;
+    height: 200px;
+    background-size: contain;
+    border-radius: 50%;
+    border: 2px solid #C41E3A;
+    cursor: pointer;
+  }
+}

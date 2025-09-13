@@ -1,0 +1,117 @@
+// Custom Theming for Angular Material
+@use '@angular/material' as mat;
+// For more information: https://material.angular.io/guide/theming
+@import '@angular/material/theming';
+
+@import 'material-icons/iconfont/material-icons.css';
+// Plus imports for other components in your app.
+
+// Include the common styles for Angular Material. We include this here so that you only
+// have to load a single css file for Angular Material in your app.
+// Be sure that you only ever include this mixin once!
+@include mat.core();
+
+// Define the palettes for your theme using the Material Design palettes available in palette.scss
+// (imported above). For each palette, you can optionally specify a default, lighter, and darker
+// hue. Available color palettes: https://material.io/design/color/
+
+$contact-tracer-primary: mat.define-palette(mat.$red-palette, 900, 800, 700);
+$contact-tracer-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+
+// The warn palette is optional (defaults to red).
+$contact-tracer-warn: mat.define-palette(mat.$red-palette);
+
+// Create the theme object. A theme consists of configurations for individual
+// theming systems such as "color" or "typography".
+$contact-tracer-theme: mat.define-light-theme((
+  color: (
+    primary: $contact-tracer-primary,
+    accent: $contact-tracer-accent,
+    warn: $contact-tracer-warn,
+  )
+));
+
+// Include theme styles for core and each component used in your app.
+// Alternatively, you can import and @include the theme mixins for each component
+// that you are using.
+@include mat.all-component-themes($contact-tracer-theme);
+
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;}
+
+.mat-toolbar {
+  background-color: rgb(162,0,27);
+}
+
+.button-primary-color {
+  color: #fff;
+  background-color: rgb(162,0,27);
+}
+
+.icon-button-white {
+  color: #ffffff;
+}
+
+.icon-button-grey {
+  color: grey;
+}
+
+.header-text-color {
+  color: grey;
+}
+
+.bottom-sheet-custom-width {
+  width: 1042px;
+}
+
+.bottom-sheet-custom-height {
+  max-height: 95vh !important;
+  height: 95vh;
+}
+
+.mat-bottom-sheet-container {
+  min-height: 100vh;
+  min-width: 1042px !important;
+  margin-top: 80px;
+}
+
+.transparent .mat-dialog-container {
+  box-shadow: none;
+  background: rgba(0, 0, 0, 0.0);
+}
+
+.cdk-overlay-backdrop.cdk-overlay-backdrop-showing.dark-backdrop {
+  background: #000;
+  opacity: 0.75 !important;
+}
+
+.component-wrapper {
+  padding: 12px 24px 0;
+}
+
+.component-header {
+  height: 64px;
+  margin-bottom: 12px;
+}
+
+.component-title {
+  font-size: 20px;
+}
+
+.all-caps {
+  text-transform: uppercase;
+}
+
+.capitalized {
+  text-transform: capitalize;
+}
+
+.spinner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  background-color: #dadada9e;
+}

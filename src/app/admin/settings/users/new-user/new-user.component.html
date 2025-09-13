@@ -1,0 +1,41 @@
+<div mat-dialog-title>New System User</div>
+<mat-dialog-content fxLayout="column" fxLayoutGap="10px" [formGroup]="frmUser">
+  <div fxLayout="row" fxLayoutGap="10px">
+    <mat-form-field fxFlex appearance="legacy">
+      <input matInput
+          formControlName="employee"
+          placeholder="Employee"
+          [matAutocomplete]="auto" class="all-caps" required>
+        <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayEmployee" position="below" (optionSelected)="setUsername($event)">
+            <mat-option *ngFor="let employee of filteredEmployees | async" [value]="employee">
+              <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="8px" style="position: relative;">
+                  <span style="font-size: 9px; color: #a2001b; min-width: 64px; margin-right: 8px; letter-spacing: 0.8px; font-weight: 500;">{{employee.idnum}}</span>
+                  <span class="all-caps" style="font-size: 14px;">{{employee.lname.concat(', ', employee.fname, ' ', (employee.mname ? (employee.mname.charAt(0).concat('.')) : ''))}}</span>
+              </div>
+            </mat-option>
+        </mat-autocomplete>
+        <mat-error *ngIf="ctrl.employee.hasError">This field is required</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="legacy" style="width: 25%;">
+      <mat-label>Username</mat-label>
+      <input matInput autocomplete="off" required formControlName="username">
+      <mat-error *ngIf="ctrl.username.hasError">This field is required</mat-error>
+    </mat-form-field>
+  </div>
+  <div style="height: 82px; font-size: 9pt;">
+    <mat-radio-group fxLayout="column" fxLayoutGap="10px" formControlName="level">
+      <div fxLayout="row" fxLayoutGap="10px">
+        <mat-radio-button value="1">HRMO Admin</mat-radio-button>
+        <mat-radio-button value="2">HRMO Staff</mat-radio-button>
+      </div>
+      <div fxLayout="row" fxLayoutGap="10px">
+        <mat-radio-button value="3">Dtr Printing Personnel</mat-radio-button>&nbsp;&nbsp;
+      </div>
+    </mat-radio-group>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions fxLayout="row" fxLayoutAlign="end center" fxLayoutGap="10px">
+  <button mat-raised-button color="primary" (click)="saveNewUser(1)">Save & New</button>
+  <button mat-button color="accent" (click)="saveNewUser(0)">Save & Exit</button>
+  <button mat-button color="warn" mat-dialog-close>Cancel</button>
+</mat-dialog-actions>

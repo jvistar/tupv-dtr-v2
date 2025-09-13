@@ -1,0 +1,25 @@
+<div fxLayout="column" fxLayoutGap="12px" style="margin-bottom: 12px;">
+    <div mat-dialog-title>
+        Edit Designation
+    </div>
+    <div mat-dialog-content fxLayout="column" fxLayoutGap="12px" [formGroup]="frmDesignation">
+        <div fxLayout="row" fxLayoutGap="12px">
+            <mat-form-field fxFlex="75" appearance="legacy">
+                <mat-label>Title</mat-label>
+                <input matInput autocomplete="off" formControlName="title" required>
+                <mat-error>This field is required</mat-error>
+            </mat-form-field>
+            <mat-form-field fxFlex="25" appearance="legacy">
+                <mat-label>Alias</mat-label>
+                <input matInput autocomplete="off" formControlName="alias">
+                <mat-hint>[ e.g. PH, DEAN]</mat-hint>
+            </mat-form-field>
+        </div>
+    </div>
+    <div mat-dialog-actions fxLayout="row"
+         fxLayoutGap="10px" fxLayoutAlign="end center">
+         <button mat-raised-button (click)="updateDesignation()"
+                class="button-primary-color">Update</button>
+        <button mat-button color="warn" mat-dialog-close>Cancel</button>
+    </div>
+</div>

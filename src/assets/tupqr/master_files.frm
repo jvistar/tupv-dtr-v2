@@ -1,0 +1,16 @@
+TYPE=VIEW
+query=select `tupqr`.`emprec`.`idnum` AS `idnum`,`tupqr`.`emprec`.`lname` AS `lname`,`tupqr`.`emprec`.`fname` AS `fname`,`tupqr`.`emprec`.`mname` AS `mname`,`tupqr`.`emprec`.`gender` AS `gender`,`tupqr`.`emprec`.`age` AS `age`,`tupqr`.`emprec`.`address` AS `address`,`tupqr`.`emprec`.`contactno` AS `contactno`,`tupqr`.`emprec`.`department` AS `department`,`tupqr`.`emprec`.`emptype` AS `emptype`,`tupqr`.`emprec`.`has_photo` AS `photo` from `tupqr`.`emprec` union all select `tupqr`.`studrec`.`studid` AS `idnum`,`tupqr`.`studrec`.`lname` AS `lname`,`tupqr`.`studrec`.`fname` AS `fname`,`tupqr`.`studrec`.`mname` AS `mname`,`tupqr`.`studrec`.`gender` AS `gender`,`tupqr`.`studrec`.`age` AS `age`,`tupqr`.`studrec`.`address` AS `address`,`tupqr`.`studrec`.`contactno` AS `contactno`,\'STUDENT\' AS `department`,\'STUDENT\' AS `emptype`,\'0\' AS `photo` from `tupqr`.`studrec`
+md5=50987510213a2c2ed5fdd5387a356923
+updatable=0
+algorithm=0
+definer_user=root
+definer_host=localhost
+suid=1
+with_check_option=0
+timestamp=2020-11-08 07:02:58
+create-version=2
+source=select `emprec`.`idnum` AS `idnum`,`emprec`.`lname` AS `lname`,`emprec`.`fname` AS `fname`,`emprec`.`mname` AS `mname`,`emprec`.`gender` AS `gender`,`emprec`.`age` AS `age`,`emprec`.`address` AS `address`,`emprec`.`contactno` AS `contactno`,`emprec`.`department` AS `department`,`emprec`.`emptype` AS `emptype`, `emprec`.`has_photo` AS `photo` from `emprec` union all select `studrec`.`studid` AS `idnum`,`studrec`.`lname` AS `lname`,`studrec`.`fname` AS `fname`,`studrec`.`mname` AS `mname`,`studrec`.`gender` AS `gender`,`studrec`.`age` AS `age`,`studrec`.`address` AS `address`,`studrec`.`contactno` AS `contactno`,\'STUDENT\' AS `department`,\'STUDENT\' AS `emptype`, \'0\' AS `photo` from `studrec`
+client_cs_name=utf8mb4
+connection_cl_name=utf8mb4_general_ci
+view_body_utf8=select `tupqr`.`emprec`.`idnum` AS `idnum`,`tupqr`.`emprec`.`lname` AS `lname`,`tupqr`.`emprec`.`fname` AS `fname`,`tupqr`.`emprec`.`mname` AS `mname`,`tupqr`.`emprec`.`gender` AS `gender`,`tupqr`.`emprec`.`age` AS `age`,`tupqr`.`emprec`.`address` AS `address`,`tupqr`.`emprec`.`contactno` AS `contactno`,`tupqr`.`emprec`.`department` AS `department`,`tupqr`.`emprec`.`emptype` AS `emptype`,`tupqr`.`emprec`.`has_photo` AS `photo` from `tupqr`.`emprec` union all select `tupqr`.`studrec`.`studid` AS `idnum`,`tupqr`.`studrec`.`lname` AS `lname`,`tupqr`.`studrec`.`fname` AS `fname`,`tupqr`.`studrec`.`mname` AS `mname`,`tupqr`.`studrec`.`gender` AS `gender`,`tupqr`.`studrec`.`age` AS `age`,`tupqr`.`studrec`.`address` AS `address`,`tupqr`.`studrec`.`contactno` AS `contactno`,\'STUDENT\' AS `department`,\'STUDENT\' AS `emptype`,\'0\' AS `photo` from `tupqr`.`studrec`
+mariadb-version=100408

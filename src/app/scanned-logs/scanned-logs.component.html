@@ -1,0 +1,85 @@
+<div fxFlex fxLayout="row">
+  <div fxFlex fxLayout="column" class="wrapper">
+    <div fxLayout="row" class="header-container" fxLayoutAlign="center center">
+      <img src="{{assets}}/images/logo.png" class="logo">
+      <h2 class="header-text-color header" fxFlex>Daily Time Record Keeping System</h2>
+    </div>
+    <div class="list-container" fxFlex fxLayout="column">
+      <!-- DTR Section -->
+      <div class="table-container" id="print-section" fxLayout="column" fxFlex>
+        <table mat-table [dataSource]="data" class="table-itself" matSort matSortActive="lastname"
+          matSortDisableClear matSortDirection="desc">
+          <ng-container matColumnDef="lastname">
+            <th mat-header-cell *matHeaderCellDef>Last Name</th>
+            <td mat-cell *matCellDef="let row">{{ row.lname }}</td>
+          </ng-container>
+          <ng-container matColumnDef="firstname">
+            <th mat-header-cell *matHeaderCellDef>First Name</th>
+            <td mat-cell *matCellDef="let row">{{ row.fname }}</td>
+          </ng-container>
+          <ng-container matColumnDef="mi">
+            <th mat-header-cell *matHeaderCellDef>MI</th>
+            <td mat-cell *matCellDef="let row">{{ row.mname ? (row.mname | slice:0:1)  : '' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="type">
+            <th mat-header-cell *matHeaderCellDef>Type</th>
+            <td mat-cell *matCellDef="let row">{{ row.emptype }}</td>
+          </ng-container>
+          <ng-container matColumnDef="time-in-am">
+            <th mat-header-cell *matHeaderCellDef class="time-log">Time-in AM</th>
+            <td mat-cell *matCellDef="let row" class="time-log">
+              {{ row.timein_am ? (row.timein_am | date: "hh:mm") : '--' }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="time-out-am">
+            <th mat-header-cell *matHeaderCellDef class="time-log">Time-out AM</th>
+            <td mat-cell *matCellDef="let row" class="time-log">
+              {{ row.timeout_am ? (row.timeout_am | date: "hh:mm") : '--' }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="time-in-pm">
+            <th mat-header-cell *matHeaderCellDef class="time-log">Time-in PM</th>
+            <td mat-cell *matCellDef="let row" class="time-log">
+              {{ row.timein_pm ? (row.timein_pm | date: "h:mm") : '--' }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="time-out-pm">
+            <th mat-header-cell *matHeaderCellDef class="time-log">Time-out PM</th>
+            <td mat-cell *matCellDef="let row" class="time-log">
+              {{ row.timeout_pm ? (row.timeout_pm | date: "h:mm") : '--' }}
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumnsDtr; sticky: true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumnsDtr"></tr>
+        </table>
+      </div>
+    </div>
+    <!-- <div class="print-button" *ngIf="officeDetail ? officeDetail.code === 'HRMO' : false ">
+      <button [routerLink]="[]" mat-fab color="primary" (click)="print()"
+              matTooltip="Print DTR" matTooltipPosition="left">
+        <mat-icon>print</mat-icon>
+      </button>
+    </div> -->
+  </div>
+
+  <div fxFlex="25"
+       fxLayout="column"
+       class="mat-elevation-z2 scanner-area">
+    <div class="clock-area" fxLayout="column" fxLayoutAlign="center center">
+      <h1 class="header-text-color timer">{{time | date: 'mediumTime' }}</h1>
+      <span class="today">{{ today | date: 'EEEE' }}, {{ today | date: "longDate" }}</span>
+    </div>
+    <div class="qr-code-area" fxLayout="column" fxLayoutAlign="center center">
+      <h2 class="header-text-color please">Please scan your ID</h2>
+      <div class="polaroid">
+        <p>{{record ? (record.lname + ',') : ''}} {{record ? record.fname : ''}}</p>
+        <img class="qr-code" [src]="'assets/images/' + ((record && record.photo == 1)  ? 'profile-pics/' + defaultImage : defaultImage)" />
+      </div>
+      <!-- (keyup) = "onScanQrCode($event)" -->
+      <mat-form-field appearance="outline">
+        <input #input style="font-size: 18px;" matInput autocomplete="off" id="qr">
+      </mat-form-field>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+:host {
+  .dep-alias {
+    font-size: 8pt;
+    color: #c3c3c3;
+  }
+
+  .pp-placeholder {
+    background-image: url("/assets/images/default.jpg");
+    background-repeat: no-repeat;
+    min-width: 200px;
+    min-height: 200px;
+    width: 200px;
+    height: 200px;
+    background-size: contain;
+    border-radius: 50%;
+    border: 2px solid #C41E3A;
+    cursor: pointer;
+  }
+}

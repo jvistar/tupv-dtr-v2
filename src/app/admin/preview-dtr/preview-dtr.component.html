@@ -1,0 +1,46 @@
+
+<div fxFlex fxLayout="column" id="print-area">
+    <div fxFlex fxLayout="column" class="wrapper" *ngFor="let key of logs | keys">
+        <div fxLayout="column" class="header-container"
+             fxLayoutAlign="center center" fxLayoutGap="4px">
+            <span class="header">TECHNOLOGICAL UNIVERSITY OF THE PHILIPPINES VISAYAS</span>
+            <span class="address">City of Talisay, Negros Occidental</span>
+            <span class="title">{{data.roster | uppercase }} ROSTER</span>
+            <div fxLayout="row" style="width: 100%;">
+                <div fxFlex></div>
+                <div fxFlex="60" fxLayout="column" fxLayoutAlign="center center">
+                    <span class="sub-header">MA. LEONOR F. VALIDOR - VP for Planning and Development</span>
+                    <span class="sub-header">ERIC A. MALO-OY - Campus Director</span>
+                </div>
+                <div fxFlex fxLayout="row" fxLayoutAlign="end center">
+                    <span class="date-title">DATE: &nbsp;</span>
+                    <span class="date-data" (click)="print()">{{key | date: 'mediumDate'}}</span>
+                </div>
+            </div>
+          </div>
+          <div fxFlex class="table-wrapper">
+            <table class="dtr-table">
+                <thead class="dtr-thead header-text-color">
+                    <tr>
+                        <td class="column-title">NO.</td>
+                        <td class="column-title">NAME</td>
+                        <td class="column-title">IN</td>
+                        <td class="column-title">OUT</td>
+                        <td class="column-title">IN</td>
+                        <td class="column-title">OUT</td>
+                    </tr>
+                </thead>
+                <tbody >
+                    <tr class="dtr-data" *ngFor="let log of logs[key]; let i = index">
+                        <td class="no">{{i+1}}</td>
+                        <td class="dtr-names">{{log.name}}</td>
+                        <td class="dtr-log">{{ log.timein_am ? (log.timein_am | date: "hh:mm") : '--' }}</td>
+                        <td class="dtr-log">{{ log.timeout_am ? (log.timeout_am | date: "hh:mm") : '--' }}</td>
+                        <td class="dtr-log">{{ log.timein_pm ? (log.timein_pm | date: "h:mm") : '--' }}</td>
+                        <td class="dtr-log">{{ log.timeout_pm ? (log.timeout_pm | date: "h:mm") : '--' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,93 @@
+:host {
+    flex: 1 1 0;
+    flex-direction: column;
+    height: 100%;
+
+    .drawer-container {
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    .drawer {
+        padding: 22px;
+        width: 280px;
+    }
+
+    .wrapper {
+        position: relative;
+        overflow-y: auto;
+    }
+
+    .header-container {
+        padding: 22px 22px 0 22px;
+    }
+
+    .table-wrapper {
+        padding: 0 22px 0 22px;
+        //position: relative;
+    }
+
+    .dtr-table {
+        width: 100%;
+    }
+
+    thead {
+        //position: absolute;
+        //top: 300px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .dtr-table, td {
+        border-collapse: collapse;
+    }
+
+    .dtr-row1-head {
+        height: 32px;
+    }
+
+    .dtr-row2-head {
+        height: 32px;
+    }
+
+    .covered-date {
+        height: 48px;
+        font-size: 18px;
+        font-weight: 500;
+        color: grey;
+        text-indent: 62px;
+    }
+
+    .dtr-more {
+        width: 52px;
+    }
+
+    .dtr-name {
+        width: 280px;
+        text-align: center;
+    }
+
+    .dtr-names {
+        text-align: left;
+    }
+
+    .dtr-type {
+        width: 140px;
+        text-align: center;
+    }
+
+    .dtr-day {
+        text-align: center;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .dtr-log {
+        width: 100px;
+        text-align: center;
+    }
+
+    .dtr-data {
+        height: 48px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    }
+}

@@ -1,0 +1,108 @@
+:host {
+  flex: 1 1 0;
+  flex-direction: row;
+  height: 100%;
+  background-color: #fafafa;
+
+  .table-wrapper {
+    width: 100%;
+  }
+
+  .cdk-table {
+    width: 100%;
+  }
+
+  .cdk-column-select {
+    width: 16px;
+  }
+
+  .cdk-column-photo {
+    width: 42px;
+  }
+
+  .cdk-column-id {
+      font-size: 10pt;
+      width: 102px;
+  }
+
+  .cdk-column-name {
+    font-size: 10pt;
+    width: 324px;
+    min-width: 324px;
+    max-width: 324px;
+  }
+
+  .cdk-column-status {
+    font-size: 10pt;
+    width: 102px;
+  }
+
+  .cdk-column-type {
+    font-size: 10pt;
+    width: 92px;
+  }
+
+  .cdk-column-department {
+    font-size: 10pt;
+    width: 92px;
+  }
+
+  .cdk-column-contact {
+    font-size: 10pt;
+    width: 102px;
+  }
+
+  .cdk-column-active {
+    font-size: 10pt;
+    width: 66px;
+  }
+
+  .emp-badge {
+    font-size: 9px;
+    color: #fff;
+    padding: 3px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+
+  .faculty {
+    background-color: #a22d00d9;
+  }
+
+  .staff {
+    background-color: #8a2be2;
+  }
+
+  .permanent {
+    background-color: #008100;
+  }
+
+  .temporary {
+    background-color: #ff0000;
+  }
+
+  .part-time {
+    background-color: #0000FF;
+  }
+
+  .casual {
+    background-color: #9b7200;
+  }
+
+  .job-order {
+    background-color: #0094eb;
+  }
+
+  .contractual {
+    background-color: #de87c3;
+  }
+
+  .small-pp {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #C41E3A;
+    border-radius: 50px;
+    display: block;
+    transition: transform 0.5s ease-out;
+  }
+}

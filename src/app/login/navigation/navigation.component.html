@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>Navigation options</h2>
+<mat-dialog-content fxLayout="column" style="height: 136px;" [formGroup]="frmNavigation">
+    <p>Please select the page you wish to navigate to:</p>
+    <mat-form-field appearance="fill">
+        <mat-label>Select a page</mat-label>
+        <mat-select #pageOption formControlName="page">
+            <mat-option value="0">Administrator</mat-option>
+            <mat-option value="1">Daily Time Record</mat-option>
+        </mat-select>
+    </mat-form-field>
+    <mat-checkbox *ngIf="pageOption.value == 1" formControlName="open" color="primary">Keep Daily Time Record Page open</mat-checkbox>
+    <!-- <p>&nbsp;</p> -->
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-raised-button (click)="cancel()">Cancel</button>
+    <button mat-raised-button color="primary" (click)="proceed()">Proceed</button>
+</mat-dialog-actions>

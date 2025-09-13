@@ -1,0 +1,105 @@
+:host {
+    flex: 1 1 0;
+    flex-direction: column;
+    width: 100%;
+
+    .dtr-wrapper {
+        margin: 0 32px;
+    }
+
+    .dtr-heading {
+        margin-top: 28px;
+        margin-bottom: 6px;
+    }
+
+    .civil {
+        font-size: 9pt;
+    }
+
+    .dtr-title {
+        font-size: 12pt;
+        font-weight: 500;
+        margin-bottom: 22px;
+        cursor: pointer;
+    }
+
+    .dtr-emp-name {
+        width: 260px;
+        text-align: center;
+        font-weight: 500;
+        border-bottom: 2px  solid #000;
+        line-height: 22px;
+    }
+
+    .dtr-label {
+        font-size: 8pt;
+    }
+
+    .extra-data-container {
+        width: 100%;
+    }
+
+    .dtr-extra-text {
+        font-size: 9pt;
+    }
+
+    .dtr-extra-data {
+        font-size: 10pt;
+        text-indent: 8px;
+        border-bottom: 1px solid #000;
+    }
+
+    .table-wrapper {
+        margin-top: 6px;
+    }
+
+    table {
+        width: 100%;
+    }
+
+    table, td {
+        border: 1px solid #000;
+        border-collapse: collapse;
+    }
+
+    .dtr-table-heading {
+        text-align: center;
+        font-size: 10pt;
+    }
+
+    .dtr-table-subheadings-custom {
+        width: 180px;
+        text-align: center;
+        font-size: 9pt;
+    }
+
+    .dtr-table-subheadings {
+        text-align: center;
+        font-size: 9pt;
+    }
+
+    .dtr-no {
+        width: 30px;
+        font-size: 10pt;
+        text-align: right;
+    }
+
+    .dtr-data {
+        width: 80px;
+        text-align: center;
+        font-size: 10pt;
+    }
+
+    .dtr-border {
+        border-left: 1px solid #fff;
+        border-right: 1px solid #fff;
+    }
+
+    .border-line {
+        width: 100%;
+        height: 1px;
+        border-bottom: 1px solid #000;
+    }
+
+
+}

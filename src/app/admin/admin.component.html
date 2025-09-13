@@ -1,0 +1,58 @@
+<div fxLayout="column" class="wrapper">
+  <mat-toolbar fxLayout="row">
+    <img src="assets/images/logo.png" class="logo">
+    <span fxFlex class="title">TUPV - Daily Time Record Keeping System</span>
+    <span class="user-name">{{log.fname}} {{log.lname}}</span>
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+        <img [src]="'assets/images/profile-pics/' + (log.has_photo == 1 ? log.idnum : '../default') + '.jpg'" class="pp">
+        <!-- <mat-icon style="color: #FFF;" fontSet="material-icons-outlined">settings</mat-icon> -->
+    </button>
+    <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="logout()">
+            <mat-icon fontSet="material-icons-two-tone">logout</mat-icon>
+            <span>Logout</span>
+        </button>
+    </mat-menu>
+  </mat-toolbar>
+    <div fxLayout="row" fxFlex>
+      <div fxFlex="20" class="mat-elevation-z3 side-nav">
+        <mat-nav-list >
+          <a class="nav-button" mat-list-item routerLink="daily-time-record" routerLinkActive="active-link">
+              <mat-icon class="icon">view_list</mat-icon>
+              Daily Time Record
+          </a>
+        </mat-nav-list>
+
+        <mat-accordion  displayMode = "flat">
+          <mat-expansion-panel hideToggle [disabled]="log.level != 1 && log.level != 0 ">
+            <mat-expansion-panel-header>
+              <mat-panel-title fxLayout="row" fxLayoutAlign="start center">
+                <mat-icon class="icon" fontSet="material-icons-round">business</mat-icon>
+                 Organization
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+              <a class="sub-item" mat-button fxLayout="row" fxLayoutAlign="start" routerLink="organization/employees" routerLinkActive="active-link">Employees</a>
+              <a class="sub-item" mat-button fxLayout="row" fxLayoutAlign="start" routerLink="organization/departments" routerLinkActive="active-link">Departments</a>
+              <a class="sub-item" mat-button fxLayout="row" fxLayoutAlign="start" routerLink="organization/designations" routerLinkActive="active-link">Designations</a>
+              <a class="sub-item" mat-button fxLayout="row" fxLayoutAlign="start" routerLink="organization/ranks" routerLinkActive="active-link">Ranks</a>
+          </mat-expansion-panel>
+        </mat-accordion>
+        <mat-accordion  displayMode = "flat">
+          <mat-expansion-panel hideToggle [disabled]="log.level != 0">
+            <mat-expansion-panel-header>
+              <mat-panel-title fxLayout="row" fxLayoutAlign="start center">
+                <mat-icon class="icon" fontSet="material-icons-two-tone">admin_panel_settings</mat-icon>
+                 Settings
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+              <a class="sub-item" mat-button fxLayout="row" fxLayoutAlign="start" routerLink="settings/system-users" routerLinkActive="active-link">Users</a>
+              <a class="sub-item" mat-button fxLayout="row" fxLayoutAlign="start" routerLink="settings/dtr-printing-personnel" routerLinkActive="active-link">DTR Printing Personnel</a>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
+      <mat-divider [vertical]="true"></mat-divider>
+      <div fxFlex fxLayout="row">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>

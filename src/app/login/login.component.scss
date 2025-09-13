@@ -1,0 +1,23 @@
+:host {
+  height: 100%;
+  background-color: #e9e9e9;
+
+  .login-card {
+    width: 350px;
+  }
+
+  .logo {
+    background-image: url('../../assets/images/logo.png');
+    height: 72px;
+    width: 72px;
+    margin-bottom: 12px;
+  }
+
+  .spacer {
+    height: 42px;
+  }
+
+  .inputs {
+    padding: 0 24px;
+  }
+}

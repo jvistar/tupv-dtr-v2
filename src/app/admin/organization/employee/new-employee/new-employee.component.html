@@ -1,0 +1,98 @@
+<div mat-dialog-title>New Employee</div>
+<mat-dialog-content [formGroup]="frmEmployee" fxLayout="row" fxLayoutGap="24px">
+  <div fxFlex fxLayout="row" fxLayoutAlign="center center">
+    <div class="pp-placeholder" [ngStyle]="{'background-image': 'url(;'+ image +')'}" (click)="pp.click()" matTooltip="Click to select photo" (contextmenu)="onRightClick($event)"></div>
+    <input type="file" (change)="selectImage($event)" hidden #pp accept="image/*">
+    <mat-menu #rightMenu="matMenu">
+      <button mat-menu-item (click)="resetPhoto()">Reset</button>
+    </mat-menu>
+
+    <div style="visibility: hidden; position: fixed;"
+      [style.left]="menuTopLeftPosition.x"
+      [style.top]="menuTopLeftPosition.y"
+      [matMenuTriggerFor]="rightMenu"></div>
+  </div>
+  <div fxFlex="75" fxLayout="column" fxLayoutGap="10px">
+    <div fxLayout="row" fxLayoutGap="10px">
+      <mat-form-field appearance="legacy" style="width: 15%;">
+        <mat-label>ID Number</mat-label>
+        <input matInput autocomplete="off" formControlName="idnum" class="all-caps" required>
+        <!-- <mat-error *ngIf="ctrl.dep_name.hasError">This field is required</mat-error> -->
+      </mat-form-field>
+      <mat-form-field appearance="legacy" style="width: calc(75% / 3 - 10px);">
+        <mat-label>Last Name</mat-label>
+        <input matInput autocomplete="off" formControlName="lname" class="all-caps" required>
+        <!-- <mat-error *ngIf="ctrl.dep_name.hasError">This field is required</mat-error> -->
+      </mat-form-field>
+      <mat-form-field appearance="legacy" style="width: calc(75% / 3 - 10px);">
+        <mat-label>First Name</mat-label>
+        <input matInput autocomplete="off" formControlName="fname" class="all-caps" required>
+        <!-- <mat-error *ngIf="ctrl.dep_name.hasError">This field is required</mat-error> -->
+      </mat-form-field>
+      <mat-form-field appearance="legacy" style="width: calc(75% / 3 - 10px);">
+        <mat-label>Middle Name</mat-label>
+        <input matInput autocomplete="off" formControlName="mname" class="all-caps">
+        <!-- <mat-error *ngIf="ctrl.dep_name.hasError">This field is required</mat-error> -->
+      </mat-form-field>
+      <mat-form-field appearance="legacy" style="width: 10%">
+        <mat-label>Suffix</mat-label>
+        <input matInput autocomplete="off" formControlName="suffix" class="all-caps">
+        <mat-hint>[JR., SR.]</mat-hint>
+        <!-- <mat-error *ngIf="ctrl.dep_name.hasError">This field is required</mat-error> -->
+      </mat-form-field>
+    </div>
+    <div fxLayout="row" fxLayoutGap="10px">
+      <mat-form-field appearance="legacy" style="width: 15%;">
+        <mat-label>Contact #</mat-label>
+        <input matInput autocomplete="off" formControlName="contactno" class="all-caps">
+      </mat-form-field>
+      <mat-form-field appearance="legacy" style="width: calc(85% / 2 - 10px);">
+        <mat-label>Position</mat-label>
+        <mat-select (selectionChange)="getRanksByPosition($event)" formControlName="position">
+          <mat-option value="FACULTY">FACULTY</mat-option>
+          <mat-option value="STAFF">STAFF</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="legacy" style="width: calc(85% / 2 - 10px);">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status">
+          <mat-option value="CASUAL">CASUAL</mat-option>
+          <mat-option value="CONTRACTUAL">CONTRACTUAL</mat-option>
+          <mat-option value="JOB ORDER">JOB ORDER</mat-option>
+          <mat-option value="PART-TIME">PART-TIME</mat-option>
+          <mat-option value="PERMANENT">PERMANENT</mat-option>
+          <mat-option value="TEMPORARY">TEMPORARY</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div fxLayout="row" fxLayoutGap="10px">
+      <mat-form-field appearance="legacy" style="width: calc(100% / 2.5 - 10%);">
+        <mat-label>Rank</mat-label>
+        <mat-select formControlName="rank">
+          <mat-option *ngFor="let rank of ranks" [value]="rank.id">{{rank.title}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field fxFlex appearance="legacy">
+          <input matInput
+              formControlName="department"
+              placeholder="Department"
+              [matAutocomplete]="auto" class="all-caps">
+          <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayDepartment" position="below">
+              <mat-option *ngFor="let department of filteredDepartments | async" [value]="department">
+                <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="8px" style="position: relative;">
+                    <span style="font-size: 9px; color: #a2001b; min-width: 64px; margin-right: 8px; letter-spacing: 0.8px; font-weight: 500;">{{department.dep_code}}</span>
+                    <span class="all-caps" style="font-size: 16px;">{{department.dep_name}}</span>
+                </div>
+              </mat-option>
+          </mat-autocomplete>
+      </mat-form-field>
+    </div>
+  </div>
+</mat-dialog-content>
+<div mat-dialog-actions fxLayout="row"
+         fxLayoutGap="10px" fxLayoutAlign="end center">
+        <button mat-raised-button color="primary" (click)="saveNewEmployee(1)">Save & New</button>
+        <button mat-button color="accent" (click)="saveNewEmployee(0)">Save & Exit</button>
+        <button mat-button color="warn" mat-dialog-close>Cancel</button>
+    </div>

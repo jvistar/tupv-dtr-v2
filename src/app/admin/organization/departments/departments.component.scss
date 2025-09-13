@@ -1,0 +1,28 @@
+:host {
+    flex: 1 1 0;
+    flex-direction: row;
+    height: 100%;
+    background-color: #fafafa;
+
+    .cdk-table {
+      width: 100%;
+    }
+
+    .mat-form-field ::ng-deep .mat-form-field-wrapper {
+        padding-bottom: 0;
+    }
+
+    .cdk-column-select {
+      width: 32px;
+    }
+
+    .cdk-column-code {
+      font-size: 8pt;
+      color: #c3c3c3;
+      width: 92px;
+    }
+
+    .cdk-column-update {
+      width: 122px;
+    }
+}

@@ -1,0 +1,142 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: hidden;
+
+  .right-pane {
+      height: 100vh;
+      background-color: #C41E3A;
+  }
+
+  .time-area {
+      font-size: 54px;
+      text-align: center;
+      line-height: 54px;
+      color: #FFF;
+  }
+
+  .day-area,.date-area {
+      font-size: 24px;
+      text-align: center;
+      line-height: 26px;
+      color: #FFF;
+  }
+
+  .img-section {
+      height: 356px;
+      max-height: 356px;
+  }
+
+  .img-placeholder {
+      height: 100%;
+      width: 292px;
+      max-width: 292px;
+      background-color: #FFF;
+  }
+
+  .employee-pp {
+      width: 292px;
+      max-width: 292px;
+  }
+
+  .employee-name-placeholder {
+      width: 100%;
+  }
+
+  .employee-name {
+      font-size: 24px;
+  }
+
+  .header-area {
+      height: 82px;
+  }
+
+  .logo {
+      width: 64px;
+      filter: drop-shadow(0px 0px 4px rgba(0, 0, 0, 0.84));
+  }
+
+  .title {
+      color: #433F3F;
+      font-weight: 400;
+      font-size: 28px;
+      line-height: 34px;
+
+  }
+
+  .table-header {
+      height: 52px;
+  }
+
+  .table-header-right, .table-header-left {
+      font-size: 18px;
+      color: #433F3F;
+  }
+
+  .small-pp {
+      width: 64px;
+      height: 64px;
+      border: 2 px solid #C41E3A;
+      border-radius: 50px;
+  }
+
+  .list-employee-name {
+      font-style: normal;
+      font-weight: 400;
+      font-size: 22px;
+      line-height: 29px;
+      color: #4D4C4C;
+  }
+
+  .list-employee-type {
+      font-size: 16px;
+      line-height: 19px;
+      color: #4D4C4C;
+  }
+
+  .time-placeholder {
+      font-weight: 400;
+      font-size: 24px;
+      line-height: 29px;
+      color: #4D4C4C;
+  }
+
+  .item {
+      min-height: 78px;
+  }
+
+  .table-header {
+    box-shadow: none;
+    transition: box-shadow 0.3s ease-out;
+  }
+
+  .table-header.shadow {
+    box-shadow: 0 2px 2px 0px rgba(0, 0, 0, 0.2);
+  }
+
+  .title:before {
+    content: "DAILY TIME RECORD KEEPING SYSTEM";
+    animation: transform-text 4s ease-in-out forwards;
+  }
+
+}
+
+/* @keyframes transform-text {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(1.5);
+  }
+  75% {
+    transform: scale(1.2);
+  }
+  100% {
+    content: "HAPPY BIRTHDAY!";
+    transform: scale(1);
+  }
+} */

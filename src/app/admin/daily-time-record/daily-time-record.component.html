@@ -1,0 +1,130 @@
+<mat-drawer-container class="drawer-container">
+  <mat-drawer class="drawer" #drawer mode="over" position="end">
+    <div [formGroup]="frmFilter" fxLayoutGap="12px"
+          class="filter-area" fxLayout="column">
+        <mat-form-field appearance="legacy" style="width: 100%;">
+          <mat-label>Filter by</mat-label>
+          <mat-select value="undefined" formControlName="rosterType" (selectionChange)="filterChange($event)">
+            <mat-option value="Faculty">Faculty</mat-option>
+            <mat-option value="Staff">Staff</mat-option>
+            <mat-option value="Individual">Individual</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="legacy" style="width: 100%;">
+          <mat-label>Employment Status</mat-label>
+          <mat-select multiple formControlName="empStatus">
+            <mat-option *ngFor="let status of empStatus" [value]="status.estatus">{{status.estatus | titlecase}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field style="width: 100%;">
+          <mat-label>Covered Dates</mat-label>
+          <mat-date-range-input [rangePicker]="picker" formGroupName="coveredDate">
+            <input matStartDate placeholder="From date" formControlName="fromDate">
+            <input matEndDate placeholder="To date" formControlName="toDate">
+          </mat-date-range-input>
+          <mat-datepicker-toggle matSuffix [for]="picker" ></mat-datepicker-toggle>
+          <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+        <mat-form-field>
+          <input matInput
+                 placeholder="Search"
+                 [matAutocomplete]="auto"
+                 [formControl]="empCtrl">
+          <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayEmployee" [panelWidth]="280" position="below">
+            <mat-option *ngFor="let employee of filteredEmployees | async" [value]="employee">
+              <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="8px">
+                <img class="example-option-img" aria-hidden  height="32" src="{{assets}}images/profile-pics/{{employee.has_photo == 1 ? employee.idnum+'.jpg' : '../default.jpg'}}">
+                <span>{{employee.empname}}</span>
+              </div>
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+        <button mat-raised-button color="primary"
+                (click)="generateDtr()" style="margin-right: 0px;">
+          Generate
+        </button>
+    </div>
+
+  </mat-drawer>
+  <mat-drawer-content fxLayout="column">
+    <div fxFlex fxLayout="column" style="position: relative;">
+        <div fxFlex fxLayout="column" class="wrapper">
+            <div fxLayout="row" class="header-container" fxLayoutAlign="center center">
+                <h2 class="header-text-color header" fxFlex>Daily Time Record</h2>
+                <div class="filter-area" fxLayout="row">
+                    <button mat-icon-button [matMenuTriggerFor]="menu">
+                      <mat-icon color="primary" matTooltip="Preview DTR" matTooltipPosition="below">preview</mat-icon>
+                    </button>
+                    <mat-menu #menu="matMenu">
+                      <button mat-menu-item (click)="previewLogs()">
+                        <mat-icon>description</mat-icon>
+                        <span>View as report</span>
+                      </button>
+                      <button mat-menu-item (click)="previewIndividualDtr()">
+                        <mat-icon>contact_page</mat-icon>
+                        <span>View Individual DTR</span>
+                      </button>
+                    </mat-menu>
+
+                    <button mat-icon-button (click)="drawer.open()">
+                      <mat-icon color="primary" matTooltip="More options" matTooltipPosition="below">more_vert</mat-icon>
+                    </button>
+                </div>
+            </div>
+            <div fxFlex class="spinner" fxLayout="row" fxLayoutAlign="center center"
+                *ngIf="spinnerSvc.visibility | async">
+                  <mat-spinner [diameter]="75"></mat-spinner>
+            </div>
+            <div fxFlex class="table-wrapper">
+              <table class="dtr-table">
+                  <thead class="dtr-thead header-text-color">
+                      <tr class="dtr-row1-head">
+                          <td rowspan="2" class="dtr-more">&nbsp;</td>
+                          <td rowspan="2" class="dtr-name">NAME</td>
+                          <td rowspan="2" class="dtr-type">TYPE</td>
+                          <td colspan="2" class="dtr-day">AM</td>
+                          <td colspan="2" class="dtr-day">PM</td>
+                      </tr>
+                      <tr class="dtr-row2-head">
+                          <td class="dtr-log">TIME-IN</td>
+                          <td class="dtr-log">TIME-OUT</td>
+                          <td class="dtr-log">TIME-IN</td>
+                          <td class="dtr-log">TIME-OUT</td>
+                      </tr>
+                  </thead>
+                  <tbody *ngFor="let key of logs | keys">
+                      <tr class="covered-date" >
+                        <td colspan="7">
+                          {{key | date: 'longDate'}}
+                        </td>
+                      </tr>
+                      <tr class="dtr-data" *ngFor="let log of logs[key]">
+                          <td class="dtr-more" fxLayout="row" fxLayoutGap="8px">
+                            <!-- <button mat-icon-button class="icon-button-grey" [matMenuTriggerFor]="menu">
+                              <mat-icon matTooltip="More options">more_vert</mat-icon>
+                            </button>
+                            <mat-menu #menu="matMenu">
+                              <button mat-menu-item (click)="openAdjustDTR(log)">
+                                <mat-icon>edit</mat-icon>
+                                <span>Modify DTR</span>
+                              </button>
+                              <button mat-menu-item (click)="deleteDtrById(log)">
+                                <mat-icon>delete</mat-icon>
+                                <span>Delete DTR</span>
+                              </button>
+                            </mat-menu> -->
+                          </td>
+                          <td class="dtr-names">{{log.name}}</td>
+                          <td class="dtr-type">{{log.emptype}}</td>
+                          <td class="dtr-log">{{ log.timein_am ? (log.timein_am | date: "hh:mm") : '--' }}</td>
+                          <td class="dtr-log">{{ log.timeout_am ? (log.timeout_am | date: "hh:mm") : '--' }}</td>
+                          <td class="dtr-log">{{ log.timein_pm ? (log.timein_pm | date: "h:mm") : '--' }}</td>
+                          <td class="dtr-log">{{ log.timeout_pm ? (log.timeout_pm | date: "h:mm") : '--' }}</td>
+                      </tr>
+                  </tbody>
+              </table>
+            </div>
+        </div>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

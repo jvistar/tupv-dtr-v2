@@ -1,0 +1,59 @@
+<div fxFlex fxLayout="column" class="wrapper">
+    <div fxLayout="row" class="header-container" fxLayoutAlign="center center">
+      <h2 class="header-text-color header" fxFlex>Contact Tracing</h2>
+      <div class="filter-area" fxLayout="row" fxLayoutGap="18px">
+          <mat-form-field>
+            <mat-label>Covered Dates</mat-label>
+            <mat-date-range-input [rangePicker]="picker">
+              <input matStartDate placeholder="From date">
+              <input matEndDate placeholder="To date">
+            </mat-date-range-input>
+            <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+          </mat-form-field>
+          <button mat-icon-button>
+            <mat-icon class="header-text-color" matTooltip="Trace" matTooltipPosition="below">find_in_page</mat-icon>
+          </button>
+      </div>
+    </div>
+    <div class="list-container" fxFlex fxLayout="column">
+        <div class="table-container" fxLayout="column" fxFlex>
+            <table mat-table [dataSource]="data" class="table-itself" fxFlex matSort matSortActive="lastname"
+            matSortDisableClear matSortDirection="desc">
+            <ng-container matColumnDef="time-in">
+                <th mat-header-cell *matHeaderCellDef>Time-in</th>
+                <td mat-cell *matCellDef="let row">
+                    {{ row.time_logged | date: "shortTime" }}
+                </td>
+            </ng-container>
+            <ng-container matColumnDef="lastname">
+                <th mat-header-cell *matHeaderCellDef>Last Name</th>
+                <td mat-cell *matCellDef="let row">{{ row.lname }}</td>
+            </ng-container>
+            <ng-container matColumnDef="firstname">
+                <th mat-header-cell *matHeaderCellDef>First Name</th>
+                <td mat-cell *matCellDef="let row">{{ row.fname }}</td>
+            </ng-container>
+            <ng-container matColumnDef="mi">
+                <th mat-header-cell *matHeaderCellDef>MI</th>
+                <td mat-cell *matCellDef="let row">{{ row.mname ? (row.mname | slice:0:1)  : '' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="contact">
+                <th mat-header-cell *matHeaderCellDef>Contact #</th>
+                <td mat-cell *matCellDef="let row">{{ row.contactno }}</td>
+            </ng-container>
+            <ng-container matColumnDef="department">
+                <th mat-header-cell *matHeaderCellDef>Was in</th>
+                <td mat-cell *matCellDef="let row">{{ row.office }}</td>
+            </ng-container>
+            <ng-container matColumnDef="address">
+                <th mat-header-cell *matHeaderCellDef>Address</th>
+                <td mat-cell *matCellDef="let row">{{ row.address }}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+            </table>
+        </div>
+    </div>
+  </div>

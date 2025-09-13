@@ -1,0 +1,162 @@
+:host {
+    flex: 1 1 0;
+    flex-direction: column;
+    height: 100%;
+
+    .logo {
+      width: 64px;
+      max-width: 64px;
+    }
+
+    .wrapper {
+        position: relative;
+    }
+
+    .header-container {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .list-container {
+        position: relative;
+    }
+
+    .table-container {
+        padding: 0 22px;
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+    .table-container:hover {
+        overflow-y: scroll;
+    }
+
+    .header {
+        padding: 12px 12px 0 12px;
+    }
+
+    .mat-column-time-in {
+        width: 80px;
+        max-width: 80px;
+    }
+
+    .mat-column-lastname,
+    .mat-column-firstname {
+        max-width: 120px;
+    }
+
+    .mat-column-contact,
+    .mat-column-type {
+        width: 110px;
+    }
+
+    .mat-column-department {
+        width: 300px;
+        max-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .mat-column-address {
+        width: 250px;
+        max-width: 0px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .mat-column-time-in-am,
+    .mat-column-time-in-pm,
+    .mat-column-time-out-am,
+    .mat-column-time-out-pm {
+        width: 80px;
+    }
+
+    .time-log {
+        text-align: center;
+    }
+
+    .print-button {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .scanner-area {
+        background-color: #f4f4f4;
+        padding: 18px;
+    }
+
+    .clock-area {
+        width: 100%;
+    }
+
+    .timer {
+        margin-bottom: 8px;
+        font-size: 42px;
+    }
+
+    .qr-code-area {
+        margin: 16px;
+    }
+
+    .please {
+        margin-bottom: 0;
+        animation: blink 0.5s linear infinite;
+    }
+
+    .qr-code {
+        width: 200px;
+        max-width: 200px;
+        min-width: 200px;
+    }
+
+    .msg {
+        color: rgb(162,0,27);
+        animation: blink 0.3s linear infinite;
+    }
+
+    @keyframes blink {
+        0%{opacity: 0;}
+        100%{opacity: 1;}
+    }
+
+    .polaroid {
+        position: relative;
+        width: 220px;
+      }
+
+      .polaroid img {
+        border: 10px solid #fff;
+        border-bottom: 45px solid #fff;
+        -webkit-box-shadow: 3px 3px 3px #777;
+           -moz-box-shadow: 3px 3px 3px #777;
+                box-shadow: 3px 3px 3px #777;
+      }
+
+      .polaroid p {
+        position: absolute;
+        text-align: center;
+        width: 100%;
+        bottom: 0px;
+        font: 400 18px/1 'Tahoma', cursive;
+        color: #888;
+      }
+
+
+      /* Works on Chrome/Edge/Safari */
+      *::-webkit-scrollbar {
+        width: 6px;
+      }
+    //   *::-webkit-scrollbar-track {
+    //     background: orange;
+    //   }
+      *::-webkit-scrollbar-thumb {
+        background-color: rgb(162,0,27);
+        border-radius: 20px;
+        transition: background-color .8s;
+      }
+}

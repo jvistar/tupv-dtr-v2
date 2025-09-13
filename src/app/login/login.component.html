@@ -1,0 +1,24 @@
+<div fxFlex fxLayout="row" fxLayoutAlign="center center">
+  <div class="login-card">
+    <mat-card class="card">
+      <mat-card-header fxLayout="column" fxLayoutAlign="center center" style="margin-top: 12px;">
+        <img mat-card-avatar class="logo" src="assets/images/logo.png">
+        <mat-card-title style="text-align: center;">TUP Visayas</mat-card-title>
+        <mat-card-subtitle>Daily Time Record Keeping System</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content fxLayout="column" class="inputs" fxLayoutGap="15px" [formGroup]="frmLogin">
+        <mat-form-field appearance="legacy">
+          <mat-label>Username</mat-label>
+          <input matInput placeholder="Username" autocomplete="off" formControlName="username">
+          <mat-icon matSuffix>badge</mat-icon>
+        </mat-form-field>
+        <mat-form-field appearance="legacy">
+          <mat-label>Password</mat-label>
+          <input matInput placeholder="Password" type="password" autocomplete="off" formControlName="password">
+          <mat-icon matSuffix>key</mat-icon>
+        </mat-form-field>
+        <button mat-raised-button color="primary" style="width: 100%;" (click)="login()">&nbsp;&nbsp; Login &nbsp;&nbsp;</button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
